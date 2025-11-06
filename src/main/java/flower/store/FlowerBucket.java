@@ -1,0 +1,17 @@
+package flower.store;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class FlowerBucket extends Item {
+    private List<Flower> flowers = new ArrayList<>();
+
+    public void addFlower(Flower flower) {
+        flowers.add(flower);
+    }
+
+    @Override
+    public double getPrice() {
+        return flowers.stream().mapToDouble(Flower::getPrice).sum();
+    }
+}
